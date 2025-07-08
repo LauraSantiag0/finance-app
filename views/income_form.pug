@@ -1,0 +1,18 @@
+extends layout
+
+
+
+block content 
+  h1 Add Income Entry 
+
+  form(action="/income/add" method="POST")
+    label Amount:
+    input(type="number" name="amount" step="0.01" required)
+    br
+    label Date: 
+    input(type="date" name="date" required)
+    br
+    label Description: 
+    input(type="text" name="description")
+    br
+    button(type="submit") Add Income
