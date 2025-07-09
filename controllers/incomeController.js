@@ -2,11 +2,13 @@
 
 const asyncHandler = require("express-async-handler");
 
-let incomes = []; // Mantido aqui por simplicidade (como no seu original)
 
+let incomes = []; 
 exports.income_create_get = (req, res) => {
   res.render("income_form", { title: "Add Income" });
 };
+
+exports.incomes = incomes;
 
 exports.income_create_post = asyncHandler(async (req, res) => {
   const { amount, date, description } = req.body;
@@ -23,7 +25,7 @@ exports.income_create_post = asyncHandler(async (req, res) => {
     description: description || "",
   });
 
-  res.redirect("/incomes/list");
+  res.redirect("/income/list");
 });
 
 exports.income_list = (req, res) => {
