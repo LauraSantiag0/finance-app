@@ -1,0 +1,30 @@
+extends layout
+
+
+block content
+  h1 Income Entries
+
+ 
+
+  hr
+
+  if incomes.length
+    table(border="1")
+      thead
+        tr
+          th Amount
+          th Date
+          th Description
+      tbody
+        each income in incomes
+          tr
+            td £#{income.amount.toFixed(2)}
+            td #{income.date}
+            td #{income.description}
+  else
+    p No income entries yet.
+
+  p Total Income: £#{balance} 
+  a(href="/income/add") Add Income
+  br
+  a(href="/balance") Check My Balance

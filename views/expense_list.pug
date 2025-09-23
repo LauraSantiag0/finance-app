@@ -1,0 +1,30 @@
+extends layout
+
+
+block content
+  h1 Expenses Entries
+
+ 
+
+  hr
+
+  if expenses.length
+    table(border="1")
+      thead
+        tr
+          th Amount
+          th Date
+          th Description
+      tbody
+        each expense in expenses
+          tr
+            td £#{expense.amount.toFixed(2)}
+            td #{expense.date}
+            td #{expense.description}
+  else
+    p No expense entries yet.
+
+  p Total Expense: £#{balance} 
+  a(href="/expense/add") Add Expense
+  br
+  a(href="/balance") Check My Balance

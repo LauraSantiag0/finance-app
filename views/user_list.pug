@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h1= title
+  p Welcome to #{title}
+  h2 Full list of users
+  ul
+    each user in users 
+      li 
+        | #{user.id} &nbsp;
+        | &nbsp; #{user.firstName} #{user.lastName} &nbsp; 
+        | #{user.email}
+        if user.role === 'admin'
+          span (admin)
+        else 
+          span (user)
