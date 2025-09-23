@@ -1,60 +1,59 @@
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
-const User = require('../model/userModel');
+const User = require('../model/User'); // ajusta: use o mesmo model do controller
 const { preventLoggedInAccess } = require('../middleware/auth');
 
 // GET /auth/login → mostra o formulário de login
 router.get('/login', preventLoggedInAccess, (req, res) => {
-  res.render('login');
+  const error = req.session.flashError || null;
+  req.session.flashError = null;
+  res.render('login', { error });
 });
 
 // POST /auth/login → processa os dados do formulário
 router.post('/login', preventLoggedInAccess, async (req, res) => {
-  const { username, password } = req.body;
+  const { email, password } = req.body;
 
   try {
-    // Busca o usuário no banco de dados
-    const user = await User.findOne({ where: { username } });
+    // busca usuário por email
+    const user = await User.findOne({ where: { email } });
 
-    // Se o usuário não for encontrado, exibe erro
     if (!user) {
       return res.render('login', { error: 'User not found' });
     }
 
-    // Compara a senha informada com a senha criptografada no banco
+    // compara senha
     const match = await bcrypt.compare(password, user.password);
-
-    // Se a senha estiver incorreta, exibe erro
     if (!match) {
       return res.render('login', { error: 'Incorrect password' });
     }
 
-    // Salva as informações do usuário na sessão
+    // salva dados na sessão
     req.session.user = {
       id: user.id,
       role: user.role,
-      username: user.username
+      firstName: user.firstName,
+      email: user.email
     };
 
-    // Redireciona o usuário para o dashboard de acordo com o papel
+    // redireciona (ajuste conforme sua app tem /dashboard, /balance, etc.)
     if (user.role === 'admin') {
       return res.redirect('/admin/dashboard');
     } else {
-      return res.redirect('/user/dashboard');
+      return res.redirect('/balance'); // ou "/" se preferir
     }
 
   } catch (err) {
     console.error(err);
-    // Em caso de erro no servidor, exibe mensagem genérica
     res.render('login', { error: 'Server error' });
   }
 });
 
-// GET /auth/logout → encerra a sessão e redireciona para o login
+// GET /auth/logout → encerra a sessão
 router.get('/logout', (req, res) => {
   req.session.destroy(err => {
-    res.clearCookie('connect.sid'); // remove o cookie da sessão
+    res.clearCookie('connect.sid');
     res.redirect('/auth/login');
   });
 });

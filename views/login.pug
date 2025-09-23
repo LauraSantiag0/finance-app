@@ -1,23 +1,18 @@
 extends layout
 
 block content
-  h2 Login
+  .login-container
+    h1 Login
 
-  if error
-    p(style="color:red") #{error}
-  
-  form(action="/auth/login" method="POST")
-    div 
-      label(for="username") User:
-      input(type="text" name="username" required)
-    
-    div 
-      label(for="password") Password: 
-      input(type="password" name="password" required)
-    
-    button(type="submit") Login
-  br
-  p
-    | Don't have an account?
-    br
-    a(href="/users/create") Register
+    if error
+      p(style="color:red") #{error}
+
+    form(method="POST", action="/auth/login")
+      div
+        label(for="email") E-mail:
+        input#email(type="email", name="email", required placeholder="Digite seu e-mail")
+      div
+        label(for="password") Senha:
+        input#password(type="password", name="password", required placeholder="Digite sua senha")
+      div
+        button(type="submit") Entrar
